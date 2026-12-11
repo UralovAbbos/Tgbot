@@ -1,221 +1,74 @@
 <!DOCTYPE html>
-<html lang="uz">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ombor Boshqaruvi</title>
+<html lang="uz"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ombor XO</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-*{box-sizing:border-box}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;margin:0;background:#0f1e36;color:#fff}
-.header{background:#1e2b37;padding:12px 15px;display:flex;justify-content:space-between;align-items:center;font-size:13px}
-.header b{font-size:15px}
-.org-bar{padding:10px 15px;background:#142235}
-select,input{width:100%;padding:10px;border-radius:6px;border:1px solid #2c3e50;background:#0f1e36;color:#fff;font-size:14px}
-.tabs{display:flex;background:#1a2938;border-bottom:1px solid #2c3e50}
-.tab{flex:1;padding:12px 4px;background:none;border:none;border-bottom:3px solid transparent;color:#8fa0b5;font-weight:bold;font-size:14px}
-.tab.active{color:#0088cc;border-bottom-color:#0088cc}
-.content{padding:15px}.pane{display:none}.pane.active{display:block}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:15px}
-.card{background:#192a3a;border:1px solid #23344c;border-radius:8px;padding:14px;margin-bottom:12px}
-.card small,label{color:#8fa0b5;font-size:12px}
-.big{font-size:24px;font-weight:bold;margin-top:4px}
-label{display:block;margin:10px 0 4px}
-.btn{width:100%;padding:12px;margin-top:14px;background:#0088cc;color:#fff;border:none;border-radius:6px;font-weight:bold}
-.btn:disabled{opacity:.5}
-.row{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#142235;border-left:4px solid #0088cc;border-radius:6px;padding:10px;margin-bottom:8px;font-size:13px}
-.row small{display:block;color:#8fa0b5;margin-top:3px}
-.badge{padding:2px 7px;border-radius:4px;font-size:11px;font-weight:bold;margin-right:6px}
-.b-ustanovka{background:#27ae60}.b-vozvrat{background:#f39c12}.b-remont{background:#e74c3c}
-.b-remont_qaytdi{background:#8e44ad}.b-kirim{background:#2980b9}
-.sm{border:none;border-radius:4px;color:#fff;padding:6px 9px;font-size:12px;background:#34495e;margin-left:4px}
-.sm.red{background:#c0392b}.sm.green{background:#27ae60}
-.muted{color:#8fa0b5;font-size:13px}
-h4{margin:0 0 10px}
-</style>
-</head>
-<body>
-<div class="header"><b id="hdr">Ombor Boshqaruvi</b><span id="who"></span></div>
-<div class="org-bar"><select id="org"></select></div>
-<div class="tabs">
-  <button class="tab active" data-t="main">📊 Main</button>
-  <button class="tab" data-t="tasks">📝 Vazifalar</button>
-  <button class="tab" data-t="history">🕒 Tarix</button>
+:root{--bg:var(--tg-theme-bg-color,#fff);--tx:var(--tg-theme-text-color,#111);--hint:var(--tg-theme-hint-color,#888);--bt:var(--tg-theme-button-color,#2481cc);--btx:var(--tg-theme-button-text-color,#fff);--card:var(--tg-theme-secondary-bg-color,#f1f3f5)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px system-ui,sans-serif;padding-bottom:70px}
+.top{position:sticky;top:0;background:var(--bg);padding:10px 12px;z-index:5;border-bottom:1px solid var(--card)}
+select,input{width:100%;padding:10px;border:1px solid var(--card);border-radius:10px;background:var(--card);color:var(--tx);font-size:15px}
+.row{display:flex;gap:8px;margin-bottom:8px}.row>*{flex:1}
+.sum{color:var(--hint);font-size:13px;margin-top:6px}
+.it{display:flex;justify-content:space-between;align-items:center;padding:11px 12px;border-bottom:1px solid var(--card)}
+.it b{font-size:18px;min-width:44px;text-align:right}.neg{color:#d33}
+.tag{font-size:11px;color:var(--hint)}.chips span{font-size:11px;background:var(--card);border-radius:8px;padding:2px 6px;margin-right:4px}
+.tabs{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--bg);border-top:1px solid var(--card);padding-bottom:env(safe-area-inset-bottom)}
+.tabs button{flex:1;padding:14px;border:0;background:none;color:var(--hint);font-size:15px}.tabs .on{color:var(--bt);font-weight:600}
+.sheet{position:fixed;inset:0;background:#0006;display:none;align-items:flex-end;z-index:9}.sheet.on{display:flex}
+.panel{background:var(--bg);width:100%;border-radius:16px 16px 0 0;padding:16px;max-height:90vh;overflow:auto}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.acts button{padding:11px 6px;border:2px solid var(--card);border-radius:10px;background:var(--card);color:var(--tx);font-size:14px}.acts .on{border-color:var(--bt);background:var(--bt);color:var(--btx)}
+.qty{display:flex;gap:8px;align-items:center}.qty button{width:48px;height:48px;font-size:24px;border:0;border-radius:10px;background:var(--card);color:var(--tx)}.qty input{text-align:center;font-size:20px;height:48px}
+.save{width:100%;margin-top:14px;padding:14px;border:0;border-radius:12px;background:var(--bt);color:var(--btx);font-size:16px}.cancel{width:100%;margin-top:8px;padding:12px;border:0;background:none;color:var(--hint)}
+.del{border:0;background:none;color:#d33;font-size:18px}.msg{padding:30px 16px;text-align:center;color:var(--hint)}
+</style></head><body>
+<div class="top" id="top" hidden>
+  <div class="row"><select id="dist"></select><input type="date" id="date"></div>
+  <input id="q" placeholder="🔎 Model qidirish" oninput="render()">
+  <div class="sum" id="sum"></div>
 </div>
-<div class="content">
-  <div id="p-main" class="pane active">
-    <div class="grid">
-      <div class="card"><small>Omborda (zaxira)</small><div class="big" id="s-stock" style="color:#f1c40f">0</div></div>
-      <div class="card"><small>Ta'mirda</small><div class="big" id="s-repair" style="color:#e74c3c">0</div></div>
-    </div>
-    <input id="q-main" placeholder="🔍 Model qidirish...">
-    <div id="inv" style="margin-top:10px"></div>
-  </div>
-
-  <div id="p-tasks" class="pane">
-    <div class="card">
-      <h4>Yangi amal</h4>
-      <label>Amal turi</label>
-      <select id="action">
-        <option value="ustanovka">Ustanovka (o'rnatish)</option>
-        <option value="vozvrat">Vozvrat (qaytarish)</option>
-        <option value="remont">Remontga berish</option>
-        <option value="remont_qaytdi">Remontdan qaytdi</option>
-        <option value="kirim">Omborga kirim</option>
-      </select>
-      <label>Muzlatgich modeli</label>
-      <input id="q-model" placeholder="🔍 Model qidirish..." style="margin-bottom:6px">
-      <select id="model"></select>
-      <label>Soni</label>
-      <input type="number" id="qty" value="1" min="1" max="10000" inputmode="numeric">
-      <button class="btn" id="save">Saqlash</button>
-      <div class="muted" id="task-note" style="margin-top:8px"></div>
-    </div>
-  </div>
-
-  <div id="p-history" class="pane">
-    <div id="admin-box" style="display:none">
-      <h4>👥 Xodimlar dostupi</h4><div id="users"></div><hr style="border-color:#23344c;margin:15px 0">
-    </div>
-    <h4>Amallar tarixi</h4>
-    <div id="hist"></div>
-  </div>
-</div>
-
+<div id="list"><div class="msg">Yuklanmoqda…</div></div>
+<div class="tabs"><button id="t1" class="on" onclick="tab(1)">📝 Kiritish</button><button id="t2" onclick="tab(2)">🕒 Tarix</button></div>
+<div class="sheet" id="sheet"><div class="panel">
+  <div id="sh_nom" style="font-weight:600"></div><div class="tag" id="sh_bal"></div>
+  <div class="acts" id="acts"></div>
+  <div class="qty"><button onclick="step(-1)">−</button><input id="qty" type="number" inputmode="numeric" min="1" value="1"><button onclick="step(1)">+</button></div>
+  <button class="save" onclick="save()">Saqlash</button><button class="cancel" onclick="closeSheet()">Bekor qilish</button>
+</div></div>
 <script>
-const tg = Telegram.WebApp; tg.ready(); tg.expand();
-const API = "https://127.0.0.1:8000/api";   // <-- HTTPS server manzilingiz
-const L = {ustanovka:"Ustanovka",vozvrat:"Vozvrat",remont:"Remontga",remont_qaytdi:"Remontdan qaytdi",kirim:"Kirim"};
-const $ = id => document.getElementById(id);
-let me, orgs = [], models = [], org = "", cur = "main", invItems = [];
-
-function el(tag, cls, text){const e=document.createElement(tag); if(cls)e.className=cls; if(text!==undefined)e.textContent=text; return e}
-async function api(path, opt={}){
-  const r = await fetch(API+path, {...opt, headers:{"Content-Type":"application/json","X-Init-Data":tg.initData}});
-  let d = {}; try{d = await r.json()}catch(e){}
-  if(!r.ok) throw new Error(typeof d.detail==="string" ? d.detail : "Noto'g'ri ma'lumot");
-  return d;
-}
-const msg = t => tg.showAlert ? tg.showAlert(t) : alert(t);
-
-function show(tab){
-  cur = tab;
-  document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active", b.dataset.t===tab));
-  document.querySelectorAll(".pane").forEach(p=>p.classList.toggle("active", p.id==="p-"+tab));
-  refresh();
-}
-document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>show(b.dataset.t));
-$("org").onchange = () => { org = $("org").value; $("hdr").textContent = $("org").selectedOptions[0].text; refresh(); };
-
-function refresh(){
-  if(cur==="main") loadMain();
-  else if(cur==="tasks") taskNote();
-  else { loadHistory(); if(me.is_admin) loadUsers(); }
-}
-
-// ---------- MAIN ----------
-async function loadMain(){
-  try{
-    const d = await api("/inventory?org="+encodeURIComponent(org));
-    $("s-stock").textContent = d.stock; $("s-repair").textContent = d.repair;
-    invItems = d.items; renderInv();
-  }catch(e){ msg(e.message) }
-}
-function renderInv(){
-  const q = $("q-main").value.toLowerCase(), box = $("inv"); box.replaceChildren();
-  const list = invItems.filter(i=>i.product.toLowerCase().includes(q));
-  if(!list.length) box.append(el("p","muted","Qoldiq yo'q. «Vazifalar» bo'limida «Omborga kirim» orqali qo'shing."));
-  list.forEach(i=>{
-    const r = el("div","row"); r.append(el("span","",i.product));
-    const s = el("span","", `📦 ${i.stock}  🔧 ${i.repair}`); s.style.whiteSpace="nowrap"; r.append(s); box.append(r);
-  });
-}
-$("q-main").oninput = renderInv;
-
-// ---------- VAZIFALAR ----------
-function fillModels(){
-  const q = $("q-model").value.toLowerCase(), s = $("model"); s.replaceChildren();
-  models.filter(m=>m.toLowerCase().includes(q)).forEach(m=>{const o=el("option","",m); o.value=m; s.append(o)});
-}
-$("q-model").oninput = fillModels;
-function taskNote(){
-  const all = org==="ALL";
-  $("save").disabled = all;
-  $("task-note").textContent = all ? "Amal kiritish uchun yuqoridan aniq filialni tanlang." : "Filial: "+org;
-}
-$("save").onclick = async () => {
-  const qty = parseInt($("qty").value);
-  if(!qty || qty<1) return msg("Sonni to'g'ri kiriting!");
-  if(!$("model").value) return msg("Model tanlang!");
-  $("save").disabled = true;
-  try{
-    const d = await api("/tasks",{method:"POST",body:JSON.stringify({org, action:$("action").value, product:$("model").value, qty})});
-    msg(d.message); $("qty").value = 1;
-  }catch(e){ msg(e.message) }
-  $("save").disabled = false;
-};
-
-// ---------- TARIX ----------
-async function loadHistory(){
-  const box = $("hist"); box.replaceChildren();
-  try{
-    const logs = await api("/history?org="+encodeURIComponent(org));
-    if(!logs.length) box.append(el("p","muted","Hozircha amallar yo'q."));
-    logs.forEach(l=>{
-      const r = el("div","row"), left = el("div");
-      const line = el("div"); line.append(el("span","badge b-"+l.action_type, (L[l.action_type]||l.action_type).toUpperCase()));
-      left.append(line);
-      const t = el("strong","",`${l.product_name} (${l.qty} ta)`); t.style.display="block"; t.style.marginTop="4px"; left.append(t);
-      left.append(el("small","",`${org==="ALL"?l.org_name+" | ":""}${l.user_name} | ${l.timestamp}`));
-      r.append(left);
-      if(me.can_edit){
-        const b = el("button","sm red","🗑️");
-        b.onclick = () => tg.showConfirm("Yozuv o'chirilsinmi? Qoldiq ham qaytariladi.", async ok=>{
-          if(!ok) return;
-          try{ msg((await api("/history/"+l.id,{method:"DELETE"})).message); loadHistory() }catch(e){ msg(e.message) }
-        });
-        r.append(b);
-      }
-      box.append(r);
-    });
-  }catch(e){ msg(e.message) }
-}
-
-// ---------- ADMIN: XODIMLAR ----------
-async function loadUsers(){
-  $("admin-box").style.display = "block";
-  const box = $("users"); box.replaceChildren();
-  try{
-    (await api("/admin/users")).forEach(u=>{
-      const r = el("div","row"), left = el("div");
-      left.append(el("strong","",u.name), el("small","",`ID: ${u.id}`), el("small","",u.orgs.join(", ")));
-      const act = el("div"); act.style.whiteSpace="nowrap";
-      const t = el("button","sm "+(u.can_edit?"green":""), u.can_edit?"✏️ Ruxsat bor":"🔒 Ruxsat yo'q");
-      t.onclick = async()=>{ try{ await api("/admin/users/"+u.id,{method:"PATCH",body:JSON.stringify({can_edit:!u.can_edit})}); loadUsers() }catch(e){ msg(e.message) } };
-      const i = el("button","sm","ID");
-      i.onclick = async()=>{
-        const v = prompt("Yangi Telegram ID:", u.id); if(!v) return;
-        if(!/^\d+$/.test(v)) return msg("ID faqat raqam bo'lishi kerak");
-        try{ await api("/admin/users/"+u.id,{method:"PATCH",body:JSON.stringify({new_id:parseInt(v)})}); loadUsers() }catch(e){ msg(e.message) }
-      };
-      act.append(t,i); r.append(left,act); box.append(r);
-    });
-  }catch(e){ msg(e.message) }
-}
-
-// ---------- BOSHLASH ----------
-(async()=>{
-  if(!tg.initData){ document.body.replaceChildren(el("p","muted","Iltimos, ilovani Telegram bot orqali oching.")); return }
-  try{
-    const d = await api("/meta"); me = d.me; orgs = d.orgs; models = d.models;
-    $("who").textContent = `${me.name} ${me.is_admin?"👑":"👤"}`;
-    const sel = $("org");
-    if(me.is_admin){ const o=el("option","","📦 Barcha filiallar"); o.value="ALL"; sel.append(o) }
-    orgs.forEach(x=>{const o=el("option","",x); o.value=x; sel.append(o)});
-    org = sel.value; $("hdr").textContent = sel.selectedOptions[0].text;
-    fillModels(); refresh();
-  }catch(e){ document.body.replaceChildren(el("p","muted",e.message)) }
-})();
-</script>
-</body>
-</html>
+const API="https://176-101-56-70.sslip.io";   // <- VPS manzili
+const tg=window.Telegram.WebApp;tg.ready();tg.expand();
+const ACTS=[["Ушло со склада","Ustanovka"],["Вернулось на склад","Vozvrat"],["Новое ХО (Коробка)","Yangi kirim (korobka)"],["Ушло со склада (Коробка)","Chiqim (korobka)"],
+["Перемещено между ТТ","Peremeshenie TT"],["Заявки на ХО","Zayavka na XO"],["Заявка на ремонт","Remontga zayavka"],["Отремонтировано","Remontdan qaytdi"],["Не подлежит ремонту","Yaroqsiz (spisanie)"]];
+const SHORT=Object.fromEntries(ACTS);let S={me:null,items:[],view:1,cur:null,act:ACTS[0][0]};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+async function api(path,opt={}){const r=await fetch(API+path,{...opt,headers:{"Authorization":"tma "+tg.initData,"Content-Type":"application/json"}});
+  const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.detail||("Xato "+r.status));return j}
+function err(e){tg.showAlert(e.message||String(e))}
+async function init(){try{S.me=await api("/api/me")}catch(e){$("list").innerHTML='<div class="msg">'+esc(e.message)+'</div>';return}
+  if(!S.me.dists.length){$("list").innerHTML='<div class="msg">Sizga distribyutor biriktirilmagan.<br>ID: '+S.me.id+'</div>';return}
+  $("top").hidden=false;$("dist").innerHTML=S.me.dists.map(d=>`<option>${esc(d)}</option>`).join("");
+  const dt=$("date");dt.min=S.me.min_date;dt.max=S.me.today;dt.value=S.me.today;
+  $("dist").onchange=$("date").onchange=load;load()}
+async function load(){if(S.view==2)return hist();try{const j=await api(`/api/state?dist=${encodeURIComponent($("dist").value)}&sana=${$("date").value}`);
+  S.items=j.items;$("sum").textContent="Jami qoldiq: "+j.total+" dona";render()}catch(e){err(e)}}
+function render(){if(S.view==2)return;const q=$("q").value.toLowerCase();
+  const rows=S.items.filter(i=>i.nom.toLowerCase().includes(q)).map((i,k)=>{const ch=Object.entries(i.day).map(([a,v])=>`<span>${esc(SHORT[a]||a)} ${v}</span>`).join("");
+    return `<div class="it" onclick="openSheet(${S.items.indexOf(i)})"><div><div>${esc(i.nom)}</div><div class="tag">${esc(i.firma||"")}</div><div class="chips">${ch}</div></div><b class="${i.bal<0?"neg":""}">${i.bal}</b></div>`}).join("");
+  $("list").innerHTML=rows||'<div class="msg">Topilmadi</div>'}
+function openSheet(i){const it=S.items[i];S.cur=it;$("sh_nom").textContent=it.nom;$("sh_bal").textContent="Qoldiq: "+it.bal;$("qty").value=1;
+  $("acts").innerHTML=ACTS.map(([k,l])=>`<button data-k="${esc(k)}" class="${k==S.act?"on":""}" onclick="pick(this)">${l}</button>`).join("");$("sheet").classList.add("on")}
+function pick(b){S.act=b.dataset.k;[...$("acts").children].forEach(x=>x.classList.toggle("on",x===b))}
+function step(d){$("qty").value=Math.max(1,(+$("qty").value||1)+d)}
+function closeSheet(){$("sheet").classList.remove("on")}
+async function save(){const v=+$("qty").value;if(!(v>=1))return err({message:"Miqdorni kiriting"});
+  try{const j=await api("/api/entry",{method:"POST",body:JSON.stringify({dist:$("dist").value,sana:$("date").value,nom:S.cur.nom,kat:S.act,value:v})});
+    closeSheet();tg.HapticFeedback&&tg.HapticFeedback.notificationOccurred("success");if(j.negative)tg.showAlert("Diqqat: qoldiq manfiy bo'ldi ("+j.bal+"). Tekshiring.");load()}catch(e){err(e)}}
+async function hist(){try{const r=await api("/api/entries?dist="+encodeURIComponent($("dist").value));
+  $("list").innerHTML=r.map(e=>`<div class="it"><div><div>${esc(e.nom)}</div><div class="tag">${esc(e.sana)} · ${esc(SHORT[e.kat]||e.kat)} · ${esc(e.who)}</div></div><div><b>${e.value}</b> <button class="del" onclick="del(${e.id})">✕</button></div></div>`).join("")||'<div class="msg">Hali kiritish yo\'q</div>'}catch(e){err(e)}}
+function del(id){tg.showConfirm("Yozuv o'chirilsinmi?",async ok=>{if(!ok)return;try{await api("/api/entry/"+id,{method:"DELETE"});hist()}catch(e){err(e)}})}
+function tab(n){S.view=n;$("t1").className=n==1?"on":"";$("t2").className=n==2?"on":"";$("q").style.display=n==1?"":"none";$("sum").style.display=n==1?"":"none";n==1?load():hist()}
+init();
+</script></body></html>
