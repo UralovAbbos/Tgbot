@@ -4,87 +4,124 @@
 <title>Остаток ХО</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-:root{--bg:var(--tg-theme-bg-color,#fff);--tx:var(--tg-theme-text-color,#111);--hint:var(--tg-theme-hint-color,#888);--bt:var(--tg-theme-button-color,#2481cc);--btx:var(--tg-theme-button-text-color,#fff);--card:var(--tg-theme-secondary-bg-color,#f1f3f5)}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px system-ui,sans-serif;padding-bottom:70px}
-.top{position:sticky;top:0;background:var(--bg);padding:8px 10px 0;z-index:5}
-select,input{width:100%;padding:9px;border:1px solid var(--card);border-radius:10px;background:var(--card);color:var(--tx);font-size:15px}
-.row{display:flex;gap:8px;margin-bottom:6px}.row>*{flex:1}
-.g{display:grid;grid-template-columns:repeat(6,1fr);text-align:center;gap:2px}
-.hd{font-size:10.5px;color:var(--hint);padding:6px 0 2px;border-top:1px solid var(--card)}.hd span{display:block}
-.tot{font-weight:700;font-size:14px;padding:2px 0 6px;border-bottom:2px solid var(--card)}
-.it{padding:8px 10px;border-bottom:1px solid var(--card)}.it .n{font-size:14px}.it .f{font-size:11px;color:var(--hint)}
-.it .g b{font-size:15px;font-weight:600;padding:3px 0}.it .g b.z{color:var(--hint);font-weight:400;opacity:.5}.it .g b:first-child{color:var(--bt)}.neg{color:#d33!important}
-.chips span{font-size:10.5px;background:var(--card);border-radius:8px;padding:1px 6px;margin:2px 3px 0 0;display:inline-block}
-.tabs{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--bg);border-top:1px solid var(--card);padding-bottom:env(safe-area-inset-bottom)}
-.tabs button{flex:1;padding:14px;border:0;background:none;color:var(--hint);font-size:15px}.tabs .on{color:var(--bt);font-weight:600}
-.sheet{position:fixed;inset:0;background:#0006;display:none;align-items:flex-end;z-index:9}.sheet.on{display:flex}
-.panel{background:var(--bg);width:100%;border-radius:16px 16px 0 0;padding:14px;max-height:92vh;overflow:auto}
-.acts{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0}
-.acts button,.bk button{padding:9px 5px;border:2px solid var(--card);border-radius:10px;background:var(--card);color:var(--tx);font-size:13px}.acts .on,.bk .on{border-color:var(--bt);background:var(--bt);color:var(--btx)}
-.bk{display:none;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:10px}.bk.on{display:grid}.bk p{grid-column:1/-1;margin:0;font-size:12px;color:var(--hint)}
-.eff{font-size:12px;color:var(--hint);margin-bottom:10px;min-height:16px}
-.qty{display:flex;gap:8px}.qty button{width:48px;height:48px;font-size:24px;border:0;border-radius:10px;background:var(--card);color:var(--tx)}.qty input{text-align:center;font-size:20px;height:48px}
-.save{width:100%;margin-top:12px;padding:14px;border:0;border-radius:12px;background:var(--bt);color:var(--btx);font-size:16px}.cancel{width:100%;margin-top:6px;padding:10px;border:0;background:none;color:var(--hint)}
-.del{border:0;background:none;color:#d33;font-size:18px}.msg{padding:30px 16px;text-align:center;color:var(--hint)}.h{display:flex;justify-content:space-between;align-items:center}
+:root{color-scheme:light dark;--bg:var(--tg-theme-bg-color,#fff);--page:var(--tg-theme-secondary-bg-color,#f1f2f4);--tx:var(--tg-theme-text-color,#14161a);--hint:var(--tg-theme-hint-color,#7b8190);--bt:var(--tg-theme-button-color,#2481cc);--btx:var(--tg-theme-button-text-color,#fff);--line:rgba(127,127,127,.2);--soft:rgba(127,127,127,.12);--ku:#1f9d6b;--nv:#3b7bf6;--pd:#9b6bf2;--rm:#e8970c;--df:#e5484d}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:calc(64px + env(safe-area-inset-bottom));font-variant-numeric:tabular-nums}
+button,select,input{font:inherit;color:inherit}button{cursor:pointer}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 16px 8px;border-bottom:1px solid var(--line)}
+.bar1{display:flex;gap:10px;align-items:center}
+select{appearance:none;-webkit-appearance:none;flex:1;min-width:0;border:0;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%238a90a0' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 2px center;font-size:20px;font-weight:700;letter-spacing:-.02em;padding:4px 20px 4px 0}
+input[type=date]{width:auto;border:0;background:var(--soft);border-radius:10px;padding:7px 10px;font-size:14px;min-width:130px}
+.sr{display:flex;gap:8px;margin-top:8px}
+.sr input[type=search]{flex:1;min-width:0;border:0;background:var(--soft);border-radius:10px;padding:9px 12px;font-size:15px;outline:0}
+.flt{border:0;background:var(--soft);border-radius:10px;padding:0 12px;font-size:13px;color:var(--hint);white-space:nowrap}.flt.on{background:var(--bt);color:var(--btx)}
+.sum{padding:16px 16px 14px;border-bottom:8px solid var(--page)}
+.sl{font-size:13px;color:var(--hint)}.big{font-size:44px;font-weight:800;letter-spacing:-.04em;line-height:1.05;margin:2px 0 10px}.big small{font-size:15px;font-weight:500;letter-spacing:0;color:var(--hint);margin-left:6px}
+.bar{display:flex;height:4px;border-radius:2px;overflow:hidden;background:var(--soft);margin:8px 0 7px}.bar i{display:block;height:100%}
+.sum .bar{height:10px;border-radius:5px;margin:0 0 12px}
+.nums{display:grid;grid-template-columns:repeat(5,1fr);gap:2px}
+.n{min-width:0}.n b{display:block;font-size:16px;font-weight:650;color:var(--c)}.n span{display:block;font-size:10.5px;color:var(--hint);white-space:nowrap}
+.n.z b{color:var(--hint);opacity:.4;font-weight:500}.n.neg b{color:var(--df)}
+.sum .n b{font-size:20px}.sum .n span{font-size:11px;position:relative;padding-left:11px}.sum .n span:before{content:"";position:absolute;left:0;top:3px;width:7px;height:7px;border-radius:50%;background:var(--c)}
+.row{padding:12px 16px 11px;border-bottom:1px solid var(--line)}.row:active{background:var(--soft)}
+.r1{display:flex;align-items:flex-start;gap:12px}.nm{flex:1;min-width:0;font-weight:550;line-height:1.25;overflow-wrap:anywhere}
+.br{display:block;font-size:12px;font-weight:400;color:var(--hint);margin-top:1px}
+.tot{font-size:21px;font-weight:750;letter-spacing:-.03em;line-height:1.1}.tot.neg{color:var(--df)}
+.ops{margin-top:7px;display:flex;flex-wrap:wrap;gap:5px}.op{font-size:11.5px;padding:2px 8px;border-radius:7px;background:var(--soft);border-left:3px solid var(--c)}
+.sk i{display:block;height:12px;border-radius:6px;background:var(--soft);margin:6px 0;width:70%}.sk i+i{width:100%;height:30px}
+.h{display:flex;align-items:center;gap:12px}.dot{width:9px;height:9px;border-radius:50%;flex:none}.hm{flex:1;min-width:0}.hv{font-size:19px;font-weight:700}
+.x{border:0;background:var(--soft);width:34px;height:34px;border-radius:10px;color:var(--hint);font-size:16px;flex:none}
+.msg{padding:48px 24px;text-align:center;color:var(--hint)}.msg b{display:block;color:var(--tx);font-size:17px;margin-bottom:4px}
+.tabs{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:6}
+.tabs button{flex:1;border:0;background:none;padding:9px 0 8px;color:var(--hint);font-size:11.5px;display:flex;flex-direction:column;align-items:center;gap:3px}.tabs .on{color:var(--bt);font-weight:600}
+.tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sheet{position:fixed;inset:0;z-index:9;background:rgba(0,0,0,.45);display:none;align-items:flex-end}.sheet.on{display:flex}
+.panel{width:100%;max-height:94vh;overflow:auto;background:var(--bg);border-radius:18px 18px 0 0;padding:8px 16px calc(16px + env(safe-area-inset-bottom));animation:up .22s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.grab{width:38px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 12px}
+.sh1{display:flex;gap:12px;align-items:flex-start;margin-bottom:6px}.sh1>div{flex:1;min-width:0}
+.grp{margin-top:14px}.gt{font-size:13px;font-weight:600;margin-bottom:7px;display:flex;align-items:center;gap:7px}.gt:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
+.chs{display:flex;flex-wrap:wrap;gap:7px}.ch{border:1.5px solid var(--line);background:none;border-radius:11px;padding:9px 12px;font-size:14px}.ch.on{background:var(--c);border-color:var(--c);color:#fff;font-weight:600}
+#bk{margin-top:14px}#bk .ch{padding:8px 11px;font-size:13px}#bk .ch.on{background:var(--df);border-color:var(--df)}
+.eff{margin-top:14px;padding:10px 12px;border-radius:12px;background:var(--soft);display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-height:42px;font-size:13px}
+.ef{font-weight:650;color:var(--c)}.ef+.ef:before{content:"";display:inline-block;width:1px;height:12px;background:var(--line);margin-right:8px;vertical-align:-1px}.hint{color:var(--hint)}
+.qty{display:flex;gap:10px;margin-top:14px}.qty button{width:56px;height:56px;border:0;border-radius:14px;background:var(--soft);font-size:26px}
+.qty input{flex:1;min-width:0;text-align:center;font-size:28px;font-weight:700;border:0;background:var(--soft);border-radius:14px;outline:0}
+.save{width:100%;margin-top:12px;padding:15px;border:0;border-radius:14px;background:var(--bt);color:var(--btx);font-size:17px;font-weight:650}
+#toast{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translate(-50%,10px);background:#22252b;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:.2s;z-index:20;max-width:90%;text-align:center}#toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){.panel{animation:none}#toast{transition:none}}
 </style></head><body>
-<div class="top" id="top" hidden>
-  <div class="row"><select id="dist"></select><input type="date" id="date"></div>
-  <input id="q" placeholder="🔎 Model qidirish" oninput="render()">
-  <div class="hd g" id="hd"></div><div class="tot g" id="tot"></div>
-</div>
-<div id="list"><div class="msg">Yuklanmoqda…</div></div>
-<div class="tabs"><button id="t1" class="on" onclick="tab(1)">📝 Kiritish</button><button id="t2" onclick="tab(2)">🕒 Tarix</button></div>
-<div class="sheet" id="sheet"><div class="panel">
-  <div id="sh_nom" style="font-weight:600"></div>
-  <div class="g" id="sh_g" style="margin-top:6px"></div>
-  <div class="acts" id="acts"></div>
-  <div class="bk" id="bk"><p>Qaysi skladdan ayiramiz?</p></div>
+<header class="top" id="top" hidden>
+  <div class="bar1"><select id="dist" aria-label="Distribyutor"></select><input type="date" id="date" aria-label="Sana"></div>
+  <div class="sr" id="sr"><input type="search" id="q" placeholder="Model qidirish" oninput="render()"><button class="flt" id="flt" onclick="toggleOnly()">Qoldiq bor</button></div>
+</header>
+<section class="sum" id="sum" hidden><div class="sl">Остаток ХО</div><div class="big"><span id="big">0</span><small>dona</small></div><div id="sbar"></div><div id="slg"></div></section>
+<main id="list"><div class="msg">Yuklanmoqda…</div></main>
+<nav class="tabs"><button id="t1" class="on" onclick="tab(1)"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/></svg>Kiritish</button><button id="t2" onclick="tab(2)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>Tarix</button></nav>
+<div class="sheet" id="sheet" onclick="if(event.target===this)closeSheet()"><div class="panel">
+  <div class="grab"></div>
+  <div class="sh1"><div><div class="nm" id="sh_nom"></div><span class="br" id="sh_br"></span></div><button class="x" onclick="closeSheet()" aria-label="Yopish">✕</button></div>
+  <div id="sh_n"></div>
+  <div id="acts"></div>
+  <div id="bk" hidden><div class="gt" style="--c:var(--df)">Qaysi skladdan ayiramiz?</div><div class="chs" id="bkc"></div></div>
   <div class="eff" id="eff"></div>
-  <div class="qty"><button onclick="step(-1)">−</button><input id="qty" type="number" inputmode="numeric" min="1" value="1"><button onclick="step(1)">+</button></div>
-  <button class="save" onclick="save()">Saqlash</button><button class="cancel" onclick="closeSheet()">Bekor qilish</button>
+  <div class="qty"><button onclick="step(-1)" aria-label="Kamaytirish">−</button><input id="qty" type="number" inputmode="numeric" min="1" value="1"><button onclick="step(1)" aria-label="Ko'paytirish">+</button></div>
+  <button class="save" onclick="save()">Saqlash</button>
 </div></div>
+<div id="toast"></div>
 <script>
 const API="https://176-101-56-70.sslip.io";
-const tg=window.Telegram.WebApp;tg.ready();tg.expand();
-const B=["К установке","Новое ХО","Подготовка","Ремонт","Дефект"];
-const HD=["Остаток ХО","К установке","Новое ХО","Подготовка","Ремонт","Дефект"];
-const OPS=[["Новое ХО (Коробка)",{"Новое ХО":1}],["Ушло со склада (Коробка)",{"Новое ХО":-1}],["Ушло со склада",{"К установке":-1}],["Вернулось на склад",{"К установке":1}],
-["Перемещено между ТТ",{}],["Для подготовки",{"Подготовка":1,"К установке":-1}],["Готовый",{"Подготовка":-1,"К установке":1}],["Заявка на ремонт",{"Ремонт":1,"К установке":-1}],
-["Отремонтировано",{"Ремонт":-1,"К установке":1}],["Не подлежит ремонту",{"Дефект":1,"К установке":-1}],["Склад после дефектовки",{"Дефект":-1,"К установке":1}],["Списания",null]];
-let S={me:null,items:[],view:1,cur:null,act:OPS[0][0],bk:null};
+const tg=window.Telegram.WebApp;tg.ready();tg.expand();try{tg.setHeaderColor("bg_color")}catch(e){}
+const BK=[["К установке","К уст.","ku"],["Новое ХО","Новое","nv"],["Подготовка","Подгот.","pd"],["Ремонт","Ремонт","rm"],["Дефект","Дефект","df"]];
+const CL=Object.fromEntries(BK.map(b=>[b[0],b[2]]));
+const G=[["Yangi ХО (korobka)","nv",[["Новое ХО (Коробка)",{"Новое ХО":1}],["Ушло со склада (Коробка)",{"Новое ХО":-1}]]],
+["Ustanovka va qaytish","ku",[["Ушло со склада",{"К установке":-1}],["Вернулось на склад",{"К установке":1}],["Перемещено между ТТ",{}]]],
+["Tayyorlash","pd",[["Для подготовки",{"Подготовка":1,"К установке":-1}],["Готовый",{"Подготовка":-1,"К установке":1}]]],
+["Remont","rm",[["Заявка на ремонт",{"Ремонт":1,"К установке":-1}],["Отремонтировано",{"Ремонт":-1,"К установке":1}]]],
+["Defekt","df",[["Не подлежит ремонту",{"Дефект":1,"К установке":-1}],["Склад после дефектовки",{"Дефект":-1,"К установке":1}]]],
+["Spisanie","df",[["Списания",null]]]];
+const OPS={},OC={};G.forEach(([t,c,l])=>l.forEach(([k,d])=>{OPS[k]=d;OC[k]=c}));
+let S={me:null,items:[],view:1,cur:null,act:"Ушло со склада",bk:null,only:false},tt;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const hap=()=>{try{tg.HapticFeedback.selectionChanged()}catch(e){}};
+function toast(t){const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("on"),2200)}
 async function api(path,opt={}){const r=await fetch(API+path,{...opt,headers:{"Authorization":"tma "+tg.initData,"Content-Type":"application/json"}});
   const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(typeof j.detail==="string"?j.detail:("Xato "+r.status));return j}
 const err=e=>tg.showAlert(e.message||String(e));
-const cells=(v)=>v.map((x,i)=>`<b class="${x<0?"neg":(x==0?"z":"")}">${x}</b>`).join("");
-async function init(){try{S.me=await api("/api/me")}catch(e){$("list").innerHTML='<div class="msg">'+esc(e.message)+'</div>';return}
-  if(!S.me.dists.length){$("list").innerHTML='<div class="msg">Sizga distribyutor biriktirilmagan.<br>ID: '+S.me.id+'</div>';return}
-  $("top").hidden=false;$("hd").innerHTML=HD.map(h=>`<span>${h.replace("Остаток ХО","Общий")}</span>`).join("");
-  $("dist").innerHTML=S.me.dists.map(d=>`<option>${esc(d)}</option>`).join("");
+const bar=b=>{const s=b.reduce((a,v)=>a+Math.max(v,0),0);return '<div class="bar">'+(s?b.map((v,k)=>v>0?`<i style="width:${v/s*100}%;background:var(--${BK[k][2]})"></i>`:"").join(""):"")+'</div>'};
+const nums=b=>'<div class="nums">'+b.map((v,k)=>`<div class="n ${v<0?"neg":v==0?"z":""}" style="--c:var(--${BK[k][2]})"><b>${v}</b><span>${BK[k][1]}</span></div>`).join("")+'</div>';
+const msg=(t,s)=>`<div class="msg"><b>${esc(t)}</b>${esc(s||"")}</div>`;
+async function init(){try{S.me=await api("/api/me")}catch(e){$("list").innerHTML=msg("Kirish mumkin emas",e.message);return}
+  if(!S.me.dists.length){$("list").innerHTML=msg("Distribyutor biriktirilmagan","Administratorga ID raqamingizni yuboring: "+S.me.id);return}
+  $("top").hidden=false;$("dist").innerHTML=S.me.dists.map(d=>`<option>${esc(d)}</option>`).join("");
   const dt=$("date");dt.min=S.me.min_date;dt.max=S.me.today;dt.value=S.me.today;$("dist").onchange=$("date").onchange=load;load()}
-async function load(){if(S.view==2)return hist();try{const j=await api(`/api/state?dist=${encodeURIComponent($("dist").value)}&sana=${$("date").value}`);
-  S.items=j.items;$("tot").innerHTML=cells(j.totals);render()}catch(e){err(e)}}
-function render(){if(S.view==2)return;const q=$("q").value.toLowerCase();
-  $("list").innerHTML=S.items.map((i,k)=>[i,k]).filter(([i])=>i.nom.toLowerCase().includes(q)).map(([i,k])=>{
-    const ch=Object.entries(i.day).map(([a,v])=>`<span>${esc(a)} ${v}</span>`).join("");
-    return `<div class="it" onclick="openSheet(${k})"><div class="n">${esc(i.nom)} <span class="f">${esc(i.firma||"")}</span></div><div class="g">${cells([i.tot,...i.b])}</div><div class="chips">${ch}</div></div>`}).join("")||'<div class="msg">Topilmadi</div>'}
-function eff(){const o=OPS.find(x=>x[0]==S.act);let d=o[1];if(d===null)d=S.bk?{[S.bk]:-1}:null;
-  $("eff").textContent=d?Object.entries(d).map(([b,s])=>`${b} ${s>0?"+":"−"}`).join("   "):(o[1]===null?"Skladni tanlang":"Skladda o'zgarish yo'q (faqat ma'lumot)")}
-function openSheet(k){const it=S.items[k];S.cur=it;S.bk=null;$("sh_nom").textContent=it.nom;$("sh_g").innerHTML=cells([it.tot,...it.b]);$("qty").value=1;
-  $("acts").innerHTML=OPS.map(([k])=>`<button data-k="${esc(k)}" class="${k==S.act?"on":""}" onclick="pick(this)">${esc(k)}</button>`).join("");
-  $("bk").innerHTML='<p>Qaysi skladdan ayiramiz?</p>'+B.map(b=>`<button data-b="${esc(b)}" onclick="pickB(this)">${esc(b)}</button>`).join("");
-  $("bk").classList.toggle("on",S.act=="Списания");eff();$("sheet").classList.add("on")}
-function pick(b){S.act=b.dataset.k;[...$("acts").children].forEach(x=>x.classList.toggle("on",x===b));$("bk").classList.toggle("on",S.act=="Списания");eff()}
-function pickB(b){S.bk=b.dataset.b;[...$("bk").querySelectorAll("button")].forEach(x=>x.classList.toggle("on",x===b));eff()}
-function step(d){$("qty").value=Math.max(1,(+$("qty").value||1)+d)}
+async function load(){if(S.view==2)return hist();$("list").innerHTML=Array(6).fill('<div class="row sk"><i></i><i></i></div>').join("");
+  try{const j=await api(`/api/state?dist=${encodeURIComponent($("dist").value)}&sana=${$("date").value}`);
+  S.items=j.items;$("sum").hidden=false;$("big").textContent=j.totals[0];$("sbar").innerHTML=bar(j.totals.slice(1));$("slg").innerHTML=nums(j.totals.slice(1));render()}catch(e){$("list").innerHTML=msg("Yuklab bo'lmadi",e.message)}}
+function toggleOnly(){S.only=!S.only;$("flt").classList.toggle("on",S.only);hap();render()}
+function render(){if(S.view==2)return;const q=$("q").value.trim().toLowerCase();
+  const rows=S.items.map((i,k)=>[i,k]).filter(([i])=>q?i.nom.toLowerCase().includes(q):(!S.only||i.tot!=0||Object.keys(i.day).length));
+  $("list").innerHTML=rows.map(([i,k])=>{const ops=Object.entries(i.day).map(([a,v])=>`<span class="op" style="--c:var(--${OC[a]||"ku"})">${esc(a)} ${v}</span>`).join("");
+    return `<div class="row" onclick="openSheet(${k})"><div class="r1"><div class="nm">${esc(i.nom.trim())}<span class="br">${esc(i.firma||"")}</span></div><div class="tot ${i.tot<0?"neg":""}">${i.tot}</div></div>${bar(i.b)}${nums(i.b)}${ops?`<div class="ops">${ops}</div>`:""}</div>`}).join("")||msg("Model topilmadi",q?"Boshqa nom bilan qidiring":"Bu distribyutorda qoldiq yo'q")}
+function eff(){let d=OPS[S.act];if(d===null)d=S.bk?{[S.bk]:-1}:null;
+  $("eff").innerHTML=d===null?'<span class="hint">Qaysi skladdan ayirishni tanlang</span>':(Object.keys(d).length?Object.entries(d).map(([b,s])=>`<span class="ef" style="--c:var(--${CL[b]})">${s>0?"+":"−"} ${esc(b)}</span>`).join(""):'<span class="hint">Skladda o\'zgarish yo\'q, faqat hisobot uchun</span>')}
+function openSheet(k){const it=S.items[k];S.cur=it;S.bk=null;$("sh_nom").textContent=it.nom.trim();$("sh_br").textContent=(it.firma||"")+(it.firma?", ":"")+"jami "+it.tot;$("sh_n").innerHTML=bar(it.b)+nums(it.b);$("qty").value=1;
+  $("acts").innerHTML=G.map(([t,c,l])=>`<div class="grp"><div class="gt" style="--c:var(--${c})">${t}</div><div class="chs">`+l.map(([k])=>`<button class="ch ${k==S.act?"on":""}" style="--c:var(--${c})" data-k="${esc(k)}" onclick="pick(this)">${esc(k)}</button>`).join("")+'</div></div>').join("");
+  $("bkc").innerHTML=BK.map(b=>`<button class="ch" data-b="${esc(b[0])}" onclick="pickB(this)">${esc(b[0])}</button>`).join("");
+  $("bk").hidden=S.act!="Списания";eff();$("sheet").classList.add("on")}
+function pick(b){S.act=b.dataset.k;document.querySelectorAll("#acts .ch").forEach(x=>x.classList.toggle("on",x===b));$("bk").hidden=S.act!="Списания";hap();eff()}
+function pickB(b){S.bk=b.dataset.b;document.querySelectorAll("#bkc .ch").forEach(x=>x.classList.toggle("on",x===b));hap();eff()}
+function step(d){$("qty").value=Math.max(1,(+$("qty").value||1)+d);hap()}
 function closeSheet(){$("sheet").classList.remove("on")}
 async function save(){const v=+$("qty").value;if(!(v>=1))return err({message:"Miqdorni kiriting"});if(S.act=="Списания"&&!S.bk)return err({message:"Списания uchun skladni tanlang"});
   try{const j=await api("/api/entry",{method:"POST",body:JSON.stringify({dist:$("dist").value,sana:$("date").value,nom:S.cur.nom,kat:S.act,value:v,bucket:S.act=="Списания"?S.bk:null})});
-    closeSheet();tg.HapticFeedback&&tg.HapticFeedback.notificationOccurred("success");if(j.negative.length)tg.showAlert("Diqqat: manfiy qoldiq: "+j.negative.join(", ")+". Tekshiring.");load()}catch(e){err(e)}}
-async function hist(){try{const r=await api("/api/entries?dist="+encodeURIComponent($("dist").value));
-  $("list").innerHTML=r.map(e=>`<div class="it h"><div><div class="n">${esc(e.nom)}</div><div class="f">${esc(e.sana)} · ${esc(e.kat)}${e.bucket?" ("+esc(e.bucket)+")":""} · ${esc(e.who)}</div></div><div><b>${e.value}</b> <button class="del" onclick="del(${e.id})">✕</button></div></div>`).join("")||'<div class="msg">Hali kiritish yo\'q</div>'}catch(e){err(e)}}
-function del(id){tg.showConfirm("Yozuv o'chirilsinmi?",async ok=>{if(!ok)return;try{await api("/api/entry/"+id,{method:"DELETE"});hist()}catch(e){err(e)}})}
-function tab(n){S.view=n;$("t1").className=n==1?"on":"";$("t2").className=n==2?"on":"";["q","hd","tot"].forEach(i=>$(i).style.display=n==1?"":"none");n==1?load():hist()}
+    closeSheet();try{tg.HapticFeedback.notificationOccurred("success")}catch(e){}toast("Saqlandi: "+S.act+" "+v);
+    if(j.negative.length)tg.showAlert("Diqqat: manfiy qoldiq: "+j.negative.join(", ")+". Tekshiring.");load()}catch(e){err(e)}}
+async function hist(){$("list").innerHTML=Array(5).fill('<div class="row sk"><i></i><i></i></div>').join("");
+  try{const r=await api("/api/entries?dist="+encodeURIComponent($("dist").value));
+  $("list").innerHTML=r.map(e=>`<div class="row h"><span class="dot" style="background:var(--${OC[e.kat]||"ku"})"></span><div class="hm"><div class="nm">${esc(e.nom.trim())}</div><span class="br">${esc(e.kat)}${e.bucket?" ("+esc(e.bucket)+")":""}</span><span class="br">${esc(e.sana)}, ${esc(e.who)}</span></div><b class="hv">${e.value}</b><button class="x" aria-label="O'chirish" onclick="del(${e.id})">✕</button></div>`).join("")||msg("Hali kiritish yo'q","Birinchi amalni Kiritish bo'limida qo'shing")}catch(e){$("list").innerHTML=msg("Yuklab bo'lmadi",e.message)}}
+function del(id){tg.showConfirm("Yozuv o'chirilsinmi?",async ok=>{if(!ok)return;try{await api("/api/entry/"+id,{method:"DELETE"});toast("O'chirildi");hist()}catch(e){err(e)}})}
+function tab(n){S.view=n;$("t1").classList.toggle("on",n==1);$("t2").classList.toggle("on",n==2);$("sr").style.display=n==1?"":"none";$("sum").style.display=n==1?"":"none";n==1?load():hist()}
 init();
 </script></body></html>
